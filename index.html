@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12051f">
+<link rel="manifest" href="manifest.json">
+<title>OTK — Occult Tool Kit</title>
+<style>
+:root{--bg:#090411;--panel:#16091f;--card:#211031;--line:#7f53c9;--hot:#b66cff;--gold:#ffd36e;--text:#fff6ff;--soft:#d9c4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:radial-gradient(circle at top,#32124f,#090411 55%);color:var(--text)}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#1a0826,#3a145a);border-bottom:1px solid #6d42a8;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:2rem;letter-spacing:.08em}
+.sub{color:var(--soft);font-size:.9rem}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#0e0718;position:sticky;top:91px;z-index:4}
+button{border:0;border-radius:999px;padding:11px 15px;background:#2b1740;color:white;font-weight:800}
+button.active{background:linear-gradient(135deg,#8a4dff,#d46cff);color:white}
+main{padding:14px;max-width:900px;margin:auto}
+.card{background:linear-gradient(180deg,#241236,#16091f);border:1px solid #6c4295;border-radius:22px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0008}
+.hero{border:1px solid #b78cff;background:linear-gradient(135deg,#32124f,#14071f)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:#1d0d2b;border:1px solid #68408f;border-radius:18px;padding:14px;min-height:110px}
+.item:active{transform:scale(.98)}
+.kicker{color:var(--gold);font-weight:900;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em}
+.tag{display:inline-block;background:#3a1b59;border:1px solid #8b5dca;border-radius:999px;padding:5px 10px;margin:4px 4px 4px 0;color:#eadbff;font-size:.78rem;font-weight:700}
+.small{color:var(--soft);font-size:.92rem}
+input{width:100%;padding:14px;border:1px solid #8760bd;border-radius:16px;background:#12091d;color:white;margin:12px 0;font-size:1rem}
+h2,h3{margin-bottom:6px}
+.section{border-left:4px solid var(--hot);padding-left:12px;margin:14px 0}
+.wisdom{color:var(--gold);font-weight:900;font-size:1.08rem}
+.line{font-family:monospace;font-size:1.8rem;text-align:center}
+footer{text-align:center;color:#aa8ccc;padding:25px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}nav{top:89px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🔮 OTK</h1>
+<div class="sub">Occult Tool Kit · symbolic reference · practical wisdom · offline PWA</div>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Use symbols to inspire thought, not to predict fate.</footer>
+
+<script>
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const tabs=["Daily","Library","Tarot","Astrology","Moon","I Ching","Kabbalah","Palmistry"];
+
+const cards=[
+{cat:"Astrology",title:"Mercury Retrograde",virtue:"Careful Speech",trad:"Mercury Retrograde is traditionally associated with misunderstandings, communication difficulties, delays, and confusion in plans.",practical:"Messages are often written faster than they are understood. A rushed text, emotional email, or careless comment can create problems that take far longer to repair than to cause.",reflection:"Have you taken enough time to understand another person's perspective before responding?",action:"Before sending an important message today, read it one more time and ask: Is it true? Is it necessary? Is it helpful?",wisdom:"Words can build bridges or burn them. Choose them carefully."},
+{cat:"Tarot",title:"The Tower",virtue:"Truth",trad:"The Tower represents sudden change, disruption, revelation, and the collapse of false foundations.",practical:"Sometimes a mistake, failure, or uncomfortable truth exposes a weakness that needed attention all along.",reflection:"Is there a problem in your life that you've been hoping would solve itself?",action:"Identify one issue you've been avoiding and take the smallest possible step toward addressing it.",wisdom:"A difficult truth is usually more useful than a comfortable illusion."},
+{cat:"Moon",title:"Full Moon",virtue:"Clarity",trad:"The Full Moon is associated with illumination, completion, heightened emotions, and clarity.",practical:"Strong emotions can reveal what matters to us, but they do not always tell us what to do.",reflection:"Are you acting on facts, or on feelings alone?",action:"When making an important decision, write down three facts and three feelings before acting.",wisdom:"Feelings deserve to be heard, but decisions deserve evidence."},
+{cat:"Astrology",title:"Aries",virtue:"Accountability",trad:"Aries is associated with courage, initiative, action, and leadership.",practical:"Leadership is not always standing in front. Sometimes it is taking responsibility when nobody else wants to.",reflection:"Where could you be more accountable today?",action:"Own one mistake without making excuses.",wisdom:"Responsibility is the price of influence."},
+{cat:"Astrology",title:"Taurus",virtue:"Stewardship",trad:"Taurus is associated with stability, patience, comfort, the body, and material security.",practical:"Comfort becomes wisdom when it teaches care instead of laziness.",reflection:"Are you taking care of what you already have before asking for more?",action:"Clean, repair, or organize one thing you use every day.",wisdom:"Gratitude reveals abundance that appetite overlooks."},
+{cat:"Astrology",title:"Gemini",virtue:"Curiosity",trad:"Gemini is associated with speech, learning, wit, exchange, and changing perspective.",practical:"Being clever is useful, but being curious is wiser.",reflection:"Are you trying to understand, or trying to win?",action:"Ask one extra question before giving your opinion.",wisdom:"Wisdom grows faster in curiosity than certainty."},
+{cat:"Astrology",title:"Cancer",virtue:"Compassion",trad:"Cancer is associated with home, memory, protection, family, and emotional sensitivity.",practical:"Care becomes strongest when it protects without controlling.",reflection:"Where can you offer kindness without making someone dependent on you?",action:"Check on someone without demanding anything in return.",wisdom:"Kindness is not weakness; it is strength with a soft voice."},
+{cat:"Astrology",title:"Leo",virtue:"Generosity",trad:"Leo is associated with confidence, creativity, pride, warmth, and visibility.",practical:"The best confidence gives courage to others too.",reflection:"Are you using your light to be seen, or to help others see?",action:"Praise someone sincerely today.",wisdom:"A bright person does not need to dim the room."},
+{cat:"Astrology",title:"Virgo",virtue:"Service",trad:"Virgo is associated with analysis, service, refinement, health, and useful work.",practical:"Improvement is noble when it helps, not when it humiliates.",reflection:"Can you fix something without making someone feel broken?",action:"Improve one small thing quietly and usefully.",wisdom:"True service leaves things better than it found them."},
+{cat:"Astrology",title:"Libra",virtue:"Justice",trad:"Libra is associated with balance, beauty, fairness, partnership, and social harmony.",practical:"Peace without truth is often just avoidance.",reflection:"Are you being fair to both yourself and others?",action:"Name one truth kindly instead of hiding behind politeness.",wisdom:"Justice is kindness with a backbone."},
+{cat:"Astrology",title:"Scorpio",virtue:"Integrity",trad:"Scorpio is associated with depth, secrecy, transformation, intensity, and hidden power.",practical:"Power is safest when joined to honesty.",reflection:"What truth are you keeping in the dark because it asks you to change?",action:"Admit one private truth to yourself without drama.",wisdom:"What is hidden still has weight."},
+{cat:"Astrology",title:"Sagittarius",virtue:"Wisdom",trad:"Sagittarius is associated with freedom, travel, faith, teaching, and big ideas.",practical:"Freedom without responsibility becomes chaos.",reflection:"Is your honesty helping, or are you using truth as a weapon?",action:"Say one true thing today with kindness and timing.",wisdom:"Truth travels farther when carried gently."},
+{cat:"Astrology",title:"Capricorn",virtue:"Discipline",trad:"Capricorn is associated with duty, ambition, structure, patience, and long-term achievement.",practical:"The future is built out of repeated small choices.",reflection:"What boring responsibility deserves your respect today?",action:"Finish one neglected task before starting a new one.",wisdom:"Discipline is self-respect made visible."},
+{cat:"Astrology",title:"Aquarius",virtue:"Humanity",trad:"Aquarius is associated with invention, community, independence, and future-minded thinking.",practical:"Original ideas matter most when they serve real people.",reflection:"Who benefits if your idea succeeds?",action:"Share one useful thing freely today.",wisdom:"Innovation without compassion is just machinery."},
+{cat:"Astrology",title:"Pisces",virtue:"Mercy",trad:"Pisces is associated with dreams, empathy, imagination, spirituality, and surrender.",practical:"Compassion needs boundaries so it does not become self-erasure.",reflection:"Where are you confusing kindness with letting yourself be drained?",action:"Help someone in a way that does not betray your own stability.",wisdom:"You cannot pour from an empty cup."},
+{cat:"Tarot",title:"The Fool",virtue:"Courage",trad:"The Fool represents beginnings, innocence, risk, and the leap into the unknown.",practical:"Every meaningful path begins before you feel fully ready.",reflection:"What first step have you delayed because you fear looking foolish?",action:"Take one small beginner step today.",wisdom:"A humble beginning is still a beginning."},
+{cat:"Tarot",title:"The Magician",virtue:"Resourcefulness",trad:"The Magician represents skill, willpower, tools, and manifestation.",practical:"You may already have enough to begin; the missing piece may be focus.",reflection:"What tool, skill, or gift are you underusing?",action:"Use one existing resource before seeking a new one.",wisdom:"Power begins when attention meets action."},
+{cat:"Tarot",title:"The Hermit",virtue:"Reflection",trad:"The Hermit represents solitude, study, wisdom, and the inner search.",practical:"Silence can reveal what noise has been covering.",reflection:"What would you notice if you stopped reaching for distraction?",action:"Spend ten quiet minutes without media.",wisdom:"The lantern works best when you stop running."},
+{cat:"Tarot",title:"Justice",virtue:"Fairness",trad:"Justice represents truth, balance, law, accountability, and consequences.",practical:"Fairness matters most when it costs you something.",reflection:"Are you judging others by standards you avoid applying to yourself?",action:"Correct one unfairness, even a small one.",wisdom:"Integrity is what remains when excuses are removed."},
+{cat:"Tarot",title:"Temperance",virtue:"Moderation",trad:"Temperance represents balance, patience, healing, and blending opposites.",practical:"Most problems get worse when ego demands speed.",reflection:"Where would patience solve more than force?",action:"Choose the measured response once today.",wisdom:"Balance is not weakness; it is control."},
+{cat:"Moon",title:"New Moon",virtue:"Intention",trad:"The New Moon is associated with beginnings, seeds, quiet planning, and unseen growth.",practical:"Not every beginning needs applause. Some need privacy and protection.",reflection:"What intention deserves your steady attention?",action:"Write one sentence describing what you are beginning.",wisdom:"Seeds do not shout while they grow."},
+{cat:"Moon",title:"Waning Moon",virtue:"Release",trad:"The waning moon is associated with letting go, clearing, decreasing, and reflection.",practical:"Release is not failure. Sometimes it is wisdom recognizing weight.",reflection:"What are you carrying that no longer helps you live well?",action:"Remove one small burden from your space or schedule.",wisdom:"Letting go makes room for better work."},
+{cat:"Kabbalah",title:"Chesed",virtue:"Mercy",trad:"Chesed is associated with mercy, loving-kindness, generosity, and expansion.",practical:"Generosity becomes wise when it uplifts instead of enabling harm.",reflection:"Where can you give in a way that strengthens someone?",action:"Offer help that preserves dignity.",wisdom:"Mercy is love with open hands."},
+{cat:"Kabbalah",title:"Gevurah",virtue:"Boundary",trad:"Gevurah is associated with severity, discipline, limits, judgment, and strength.",practical:"A boundary is not cruelty. It is a fence around what must be protected.",reflection:"Where have you mistaken endless tolerance for kindness?",action:"Say one respectful no.",wisdom:"A good boundary protects love from resentment."},
+{cat:"Kabbalah",title:"Tiferet",virtue:"Harmony",trad:"Tiferet is associated with beauty, the heart, balance, and integration.",practical:"Beauty is not decoration only; it is proportion, honesty, and right relationship.",reflection:"What part of your life needs to be brought back into balance?",action:"Do one thing that restores harmony between duty and care.",wisdom:"A whole life needs both strength and gentleness."},
+{cat:"Palmistry",title:"Heart Line",virtue:"Kindness",trad:"The heart line is traditionally associated with love, emotions, attachment, and affection.",practical:"Love is not proved by intensity alone. It is proved by patience, honesty, and care.",reflection:"Are you giving the same grace you ask to receive?",action:"Respond gently where you could easily respond sharply.",wisdom:"Love is a practice before it is a feeling."},
+{cat:"Palmistry",title:"Head Line",virtue:"Discernment",trad:"The head line is traditionally associated with thinking, logic, imagination, and decision-making.",practical:"Your thoughts are tools, but not every thought is true.",reflection:"What assumption deserves to be questioned?",action:"Check one belief against evidence before acting on it.",wisdom:"A clear mind is kinder than a reactive one."},
+{cat:"Palmistry",title:"Life Line",virtue:"Care",trad:"The life line is traditionally associated with vitality, grounding, energy, and life rhythm.",practical:"You cannot serve your purpose while constantly neglecting the body that carries you.",reflection:"What basic care have you been postponing?",action:"Drink water, rest, stretch, or eat something nourishing.",wisdom:"Self-care is maintenance, not vanity."}
+];
+
+let hexLines=[];
+
+function navInit(){nav.innerHTML=tabs.map(t=>`<button id="b-${t}" onclick="show('${t}')">${t}</button>`).join("")}
+function active(t){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+t).classList.add("active")}
+function show(t){active(t); if(t==="Daily")daily(); if(t==="Library")library(); if(t==="Tarot")category("Tarot"); if(t==="Astrology")category("Astrology"); if(t==="Moon")category("Moon"); if(t==="I Ching")iching(); if(t==="Kabbalah")category("Kabbalah"); if(t==="Palmistry")category("Palmistry")}
+function cardHTML(c){return `<div class="card hero"><div class="kicker">${c.cat} · ${c.virtue}</div><h2>${c.title}</h2>
+<div class="section"><h3>Traditional Meaning</h3><p>${c.trad}</p></div>
+<div class="section"><h3>Practical Interpretation</h3><p>${c.practical}</p></div>
+<div class="section"><h3>Reflection</h3><p>${c.reflection}</p></div>
+<div class="section"><h3>Action</h3><p>${c.action}</p></div>
+<div class="section"><h3>Wisdom</h3><p class="wisdom">${c.wisdom}</p></div></div>`}
+function daily(){let c=cards[Math.floor(Math.random()*cards.length)];app.innerHTML=`<div class="card"><div class="kicker">Daily Reflection</div><h2>Today's OTK Card</h2><p class="small">A symbolic prompt for better choices, not supernatural certainty.</p><button onclick="daily()">Draw New Card</button></div>`+cardHTML(c)}
+function library(){app.innerHTML=`<h2>Reference Library</h2><input id="search" placeholder="Search: Mercury, justice, kindness, tarot..." oninput="filterLib()"> <div id="lib"></div>`;filterLib()}
+function filterLib(){let q=(document.getElementById("search")?.value||"").toLowerCase();let arr=cards.filter(c=>JSON.stringify(c).toLowerCase().includes(q));document.getElementById("lib").innerHTML=`<p class="small">${arr.length} cards found.</p><div class="grid">`+arr.map((c,i)=>`<div class="item" onclick="detail('${c.title.replaceAll("'","\\'")}')"><div class="kicker">${c.cat}</div><h3>${c.title}</h3><span class="tag">${c.virtue}</span><p class="small">${c.reflection}</p></div>`).join("")+"</div>"}
+function category(cat){let arr=cards.filter(c=>c.cat===cat);app.innerHTML=`<h2>${cat}</h2><div class="grid">`+arr.map(c=>`<div class="item" onclick="detail('${c.title.replaceAll("'","\\'")}')"><div class="kicker">${c.virtue}</div><h3>${c.title}</h3><p class="small">${c.trad}</p></div>`).join("")+"</div>"}
+function detail(title){let c=cards.find(x=>x.title===title);app.innerHTML=cardHTML(c)+`<button onclick="library()">Back to Library</button>`}
+function iching(){
+app.innerHTML=`<h2>I Ching Reflection Builder</h2>
+<div class="card hero"><div class="kicker">Decision Tool</div>
+<p>Build six lines from bottom to top. Solid = yang. Broken = yin. This does not predict fate; it frames a question.</p>
+<input id="question" placeholder="Ask a question for reflection...">
+<button onclick="addLine(1)">━━━━ Solid Line</button>
+<button onclick="addLine(0)">━━ ━━ Broken Line</button>
+<button onclick="hexLines=[];renderHex()">Reset</button>
+<div id="hex"></div></div>`;
+renderHex();
+}
+function addLine(v){if(hexLines.length<6)hexLines.push(v);renderHex()}
+function renderHex(){
+let h=document.getElementById("hex");if(!h)return;
+let trig=["Earth","Mountain","Water","Wind","Thunder","Fire","Lake","Heaven"];
+let shown=[...hexLines].reverse().map(v=>`<div class="line">${v?"━━━━━━":"━━  ━━"}</div>`).join("");
+let bot=hexLines.slice(0,3).reduce((a,b)=>a*2+b,0), top=hexLines.slice(3,6).reduce((a,b)=>a*2+b,0);
+h.innerHTML=`<h3>Your Hexagram</h3>${shown}<p class="small">${6-hexLines.length} lines remaining.</p>`+
+(hexLines.length===6?`<div class="card"><div class="kicker">Reading Frame</div><h3>${trig[bot]} below, ${trig[top]} above</h3><p><b>Traditional Meaning:</b> I Ching hexagrams combine inner condition and outer pressure.</p><p><b>Practical Interpretation:</b> Your inner situation is ${trig[bot]}; the outside pressure is ${trig[top]}.</p><p><b>Reflection:</b> What action would be wise, honest, patient, and useful?</p><p><b>Action:</b> Choose the next smallest responsible step.</p><p class="wisdom">Wisdom is not knowing the future. Wisdom is meeting the present well.</p></div>`:"");
+}
+navInit();show("Daily");
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js")}
+</script>
+</body>
+</html>

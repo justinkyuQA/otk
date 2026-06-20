@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+<stop stop-color="#8a4dff"/>
+<stop offset="1" stop-color="#12051f"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" rx="110" fill="url(#g)"/>
+<circle cx="256" cy="210" r="92" fill="#f5d67b" opacity=".95"/>
+<circle cx="256" cy="210" r="62" fill="#40205f"/>
+<text x="256" y="382" text-anchor="middle" font-size="92" font-family="Arial" font-weight="900" fill="#fff6ff">OTK</text>
+</svg>
