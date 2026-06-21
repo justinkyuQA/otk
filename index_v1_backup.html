@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12051f">
+<link rel="manifest" href="manifest.json">
+<title>OTK — Occult Tool Kit</title>
+<style>
+:root{--bg:#090411;--panel:#16091f;--card:#211031;--line:#7f53c9;--hot:#b66cff;--gold:#ffd36e;--text:#fff6ff;--soft:#d9c4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:radial-gradient(circle at top,#35145a,#090411 55%);color:var(--text)}
+header{padding:20px 14px;text-align:center;background:linear-gradient(135deg,#1a0826,#3a145a);border-bottom:1px solid #6d42a8;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:2rem;letter-spacing:.08em}.sub{color:var(--soft);font-size:.9rem}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#0e0718;position:sticky;top:86px;z-index:4}
+button{border:0;border-radius:999px;padding:11px 15px;background:#2b1740;color:white;font-weight:800}
+button.active{background:linear-gradient(135deg,#8a4dff,#d46cff)}
+main{padding:14px;max-width:950px;margin:auto}
+.card{background:linear-gradient(180deg,#241236,#16091f);border:1px solid #6c4295;border-radius:22px;padding:16px;margin:13px 0;box-shadow:0 10px 30px #0008}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:#1d0d2b;border:1px solid #68408f;border-radius:18px;padding:14px;min-height:120px}
+.kicker{color:var(--gold);font-weight:900;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em}
+.tag{display:inline-block;background:#3a1b59;border:1px solid #8b5dca;border-radius:999px;padding:5px 10px;margin:4px 4px 4px 0;color:#eadbff;font-size:.78rem;font-weight:700}
+.small{color:var(--soft);font-size:.92rem}
+input{width:100%;padding:14px;border:1px solid #8760bd;border-radius:16px;background:#12091d;color:white;margin:12px 0;font-size:1rem}
+.section{border-left:4px solid var(--hot);padding-left:12px;margin:14px 0}
+.wisdom{color:var(--gold);font-weight:900;font-size:1.08rem}
+.tarotArt{height:160px;border-radius:16px;background:radial-gradient(circle,#ffd36e,#8a4dff 55%,#16091f);display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:10px;border:1px solid #d9b3ff}
+.handWrap{text-align:center}.handSvg{max-width:330px;width:100%;background:#13071e;border-radius:22px;border:1px solid #6d42a8}
+.coin{font-size:2rem;margin:4px}.line{font-family:monospace;font-size:1.8rem;text-align:center}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #533673;padding:8px;text-align:left}
+footer{text-align:center;color:#aa8ccc;padding:25px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}nav{top:84px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🔮 OTK</h1>
+<div class="sub">Occult Tool Kit · reference · symbols · myth · reflection</div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Reference, culture, and reflection. Not medical, legal, or supernatural certainty.</footer>
+
+<script>
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const tabs=["Tarot","Palmistry","I Ching","Kabbalah","Calendar","Astrology","Library"];
+
+const tarot=[
+["The Fool","🧳","Beginnings, innocence, risk, sacred foolishness.","The learner, traveler, beginner, child, or seeker before the road is understood.","New start, trust, freedom.","Naivety, recklessness, lack of planning.","The Magician, The World, The Hermit"],
+["The Magician","🪄","Will, tools, language, skill, manifestation.","The person who realizes attention can shape matter through disciplined action.","Skill, agency, focus.","Manipulation, ego, wasted talent.","The High Priestess, Strength, The Devil"],
+["High Priestess","🌙","Hidden knowledge, intuition, silence, mystery.","The veil between seen and unseen; knowing that cannot yet be proved.","Intuition, study, secrecy.","Confusion, avoidance, hidden motives.","The Moon, The Hermit, The Hierophant"],
+["The Empress","🌹","Fertility, nurture, beauty, abundance.","The creative mother principle: growth through care and protection.","Creation, comfort, care.","Smothering, indulgence, dependency.","The Emperor, The Star, The Sun"],
+["The Emperor","👑","Structure, order, authority, protection.","The builder of walls, laws, houses, kingdoms, and boundaries.","Leadership, stability, discipline.","Control, rigidity, domination.","The Empress, Justice, The Hierophant"],
+["The Hierophant","⛪","Tradition, teaching, initiation, institution.","The keeper of rituals, lineage, shared meaning, and formal knowledge.","Learning, guidance, ceremony.","Dogma, conformity, empty ritual.","The High Priestess, Justice, The Hermit"],
+["The Lovers","💞","Union, choice, desire, alignment.","Not only romance: the moral choice between appetite and value.","Love, choice, harmony.","Temptation, split loyalty, confusion.","The Devil, Temperance, Justice"],
+["The Chariot","🏹","Motion, discipline, victory, directed force.","The will trained enough to steer opposing energies toward one aim.","Control, drive, victory.","Aggression, scattered force, ego.","Strength, The Emperor, Wheel of Fortune"],
+["Strength","🦁","Courage, gentleness, restraint, inner power.","True power is not domination; it is mastery of impulse.","Patience, bravery, compassion.","Anger, fear, force, insecurity.","The Chariot, Temperance, The Devil"],
+["The Hermit","🕯️","Solitude, study, wisdom, withdrawal.","Leaving noise behind to carry a lantern for oneself and later for others.","Reflection, guidance, study.","Isolation, avoidance, coldness.","The Fool, The Star, High Priestess"],
+["Justice","⚖️","Truth, fairness, law, consequence.","The scale that asks whether actions and values actually match.","Accountability, balance, ethics.","Bias, denial, unfairness.","The Emperor, Libra, Judgement"],
+["The Tower","🗼","Collapse, revelation, disruption, false foundations falling.","The lightning strike that exposes what could not safely remain hidden.","Truth, awakening, liberation.","Shock, crisis, resistance.","Death, The Star, Judgement"],
+["The Star","⭐","Hope, renewal, healing, guidance.","The calm after destruction; faith rebuilt through small clean acts.","Hope, grace, restoration.","False hope, passivity, despair.","The Tower, Temperance, The Sun"],
+["The Moon","🌘","Dream, fear, illusion, subconscious.","The night road where feelings speak loudly and facts are harder to see.","Dreams, instinct, mystery.","Confusion, projection, anxiety.","High Priestess, The Sun, Pisces"],
+["The Sun","☀️","Joy, clarity, success, life force.","Truth made warm; the childlike relief of seeing clearly.","Vitality, joy, success.","Ego, burnout, forced positivity.","The Moon, The Star, The World"],
+["The World","🌍","Completion, integration, mastery, arrival.","The circle closes; the lesson becomes part of the self.","Completion, wholeness, achievement.","Delay, unfinished work, fear of ending.","The Fool, Judgement, The Sun"]
+];
+
+const palm=[
+["Life Line","Vitality, grounding, physical rhythm.","Not length of life; traditionally read as energy, stamina, and rootedness."],
+["Head Line","Thinking, logic, imagination.","How the mind processes problems, memory, learning, and decision-making."],
+["Heart Line","Emotion, affection, attachment.","Love style, emotional expression, and relationship patterns."],
+["Fate Line","Work, duty, direction.","Career path, pressure, vocation, and outside forces."],
+["Sun Line","Creativity, reputation, visibility.","Recognition, art, confidence, and public expression."],
+["Mercury Line","Communication, trade, health awareness.","Speech, business, nervous energy, and practical exchange."]
+];
+
+const kab=[
+["Keter","Crown","Pure source, divine unity, highest potential.","Mystics treat this as the limit of ordinary understanding: the point before form."],
+["Chokmah","Wisdom","Spark, force, first impulse.","Raw creative power before it becomes structured thought."],
+["Binah","Understanding","Form, structure, womb, maturity.","The container that gives wisdom shape, patience, and discipline."],
+["Chesed","Mercy","Expansion, generosity, love.","Unbounded kindness; the power that says yes."],
+["Gevurah","Severity","Limit, judgment, boundary, strength.","The power that says no so that life can be protected and shaped."],
+["Tiferet","Beauty","Harmony, heart, balance, solar center.","The meeting point of mercy and severity; compassion with integrity."],
+["Netzach","Victory","Endurance, desire, art, instinct.","The emotional force that persists, creates, and wants."],
+["Hod","Splendor","Language, intellect, ritual, symbol.","The analytical mind that names, orders, and explains."],
+["Yesod","Foundation","Dreams, moon, memory, subconscious bridge.","The imaginal layer between inner pattern and outer reality."],
+["Malkuth","Kingdom","Earth, body, action, material world.","Where symbol becomes behavior and spirituality becomes daily life."]
+];
+
+const calendar=[
+["Winter Solstice / Yule / Christmas Season","Late December","Sun-return festivals, Yule traditions, Christmas, light in darkness.","Different systems often gather around the same seasonal fact: the darkest point turns toward light."],
+["Spring Equinox / Ostara / Easter Season","March–April","Balance of day and night, renewal, resurrection symbolism, spring fertility rites.","Many traditions mark return, renewal, rebirth, and moral awakening."],
+["Summer Solstice / Midsummer","Late June","Longest day, solar strength, fire festivals, St. John’s Eve, midsummer folklore.","A shared human attention to light, warmth, growth, and abundance."],
+["Autumn Equinox / Harvest Festivals","September–October","Harvest, thanksgiving, balance, preparation for winter.","Gratitude appears everywhere when survival depends on the harvest."],
+["Samhain / Halloween / All Saints Season","Late October–Early November","Ancestor remembrance, death imagery, saints, spirits, seasonal threshold.","Many cultures mark the thinning boundary between life, death, memory, and winter."],
+["Beltane / May Day","Early May","Fertility, flowers, fire, dancing, seasonal vitality.","A celebration of life-force, attraction, growth, and community."]
+];
+
+const astro=[
+["Mercury Retrograde","Communication, delay, revision.","Slow down before sending emotionally charged words."],
+["Aries","Courage, action, leadership.","Lead by taking responsibility."],
+["Taurus","Stability, comfort, stewardship.","Care for what you already have."],
+["Gemini","Speech, curiosity, exchange.","Ask one more question before judging."],
+["Cancer","Home, memory, care.","Protect without controlling."],
+["Leo","Creativity, pride, warmth.","Use your light to build people up."],
+["Virgo","Service, analysis, health.","Improve without humiliating."],
+["Libra","Justice, balance, partnership.","Peace without truth is avoidance."],
+["Scorpio","Depth, secrecy, transformation.","Power needs honesty."],
+["Sagittarius","Freedom, teaching, faith.","Truth travels farther when carried gently."],
+["Capricorn","Discipline, duty, ambition.","Small duties build large futures."],
+["Aquarius","Humanity, invention, community.","Make original ideas useful."],
+["Pisces","Dreams, mercy, imagination.","Do not confuse kindness with self-erasure."]
+];
+
+let hexLines=[], coinThrows=[];
+
+function navInit(){nav.innerHTML=tabs.map(t=>`<button id="b-${t}" onclick="show('${t}')">${t}</button>`).join("")}
+function active(t){document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));document.getElementById("b-"+t).classList.add("active")}
+function show(t){active(t); if(t==="Tarot")tarotView(); if(t==="Palmistry")palmView(); if(t==="I Ching")iching(); if(t==="Kabbalah")kabView(); if(t==="Calendar")calView(); if(t==="Astrology")astroView(); if(t==="Library")library()}
+function tarotView(){app.innerHTML="<h2>Tarot Major Arcana</h2><p class='small'>A visual learning deck. Tap a card for meanings, reversals, archetype, and connections.</p><div class='grid'>"+tarot.map((c,i)=>`<div class='item' onclick='tarotDetail(${i})'><div class='tarotArt'>${c[1]}</div><div class='kicker'>Major Arcana</div><h3>${c[0]}</h3><p class='small'>${c[2]}</p></div>`).join("")+"</div>"}
+function tarotDetail(i){let c=tarot[i];app.innerHTML=`<div class="card"><div class="tarotArt">${c[1]}</div><div class="kicker">Tarot Reference</div><h2>${c[0]}</h2><div class="section"><h3>Traditional Meaning</h3><p>${c[2]}</p></div><div class="section"><h3>Archetype</h3><p>${c[3]}</p></div><div class="section"><h3>Upright</h3><p>${c[4]}</p></div><div class="section"><h3>Reversed / Shadow</h3><p>${c[5]}</p></div><div class="section"><h3>Connects With</h3><p>${c[6]}</p></div><div class="section"><h3>Reflection</h3><p>Where does this symbol appear in ordinary life, behavior, choices, or character?</p></div></div><button onclick="tarotView()">Back to Tarot</button>`}
+function palmView(){app.innerHTML=`<h2>Palmistry</h2><p class="small">Traditional reference only. Not medical or scientific diagnosis.</p><div class="card handWrap">
+<svg class="handSvg" viewBox="0 0 360 460">
+<path d="M180 430 C95 405 80 330 88 250 C92 210 70 170 72 125 C74 95 102 96 112 128 L126 185 L126 70 C126 35 164 34 166 70 L170 180 L176 55 C178 20 218 22 216 58 L208 182 L226 78 C232 45 268 53 260 86 L236 194 L268 125 C284 96 314 112 300 143 L260 236 C292 280 280 360 236 400 C220 415 202 425 180 430Z" fill="#d9a36f" stroke="#ffd6a3" stroke-width="4"/>
+<path d="M115 310 C160 275 210 278 255 315" stroke="#ff4fa3" stroke-width="5" fill="none"/><text x="260" y="320" fill="#fff">Heart</text>
+<path d="M105 255 C155 230 205 235 270 260" stroke="#7ee7ff" stroke-width="5" fill="none"/><text x="274" y="264" fill="#fff">Head</text>
+<path d="M120 210 C80 285 105 365 180 405" stroke="#ffe16e" stroke-width="5" fill="none"/><text x="35" y="295" fill="#fff">Life</text>
+<path d="M180 405 C180 330 175 260 188 190" stroke="#9cff81" stroke-width="5" fill="none"/><text x="195" y="350" fill="#fff">Fate</text>
+<path d="M220 380 C225 325 230 285 245 240" stroke="#d88cff" stroke-width="4" fill="none"/><text x="247" y="375" fill="#fff">Sun</text>
+</svg></div>`+palm.map(x=>`<div class='card'><h3>${x[0]}</h3><p><b>Traditional Meaning:</b> ${x[1]}</p><p>${x[2]}</p></div>`).join("")}
+function iching(){hexLines=[];coinThrows=[];app.innerHTML=`<h2>I Ching Coin Method</h2><div class="card"><p>Traditional coin method: toss three coins for each line. Build six lines from bottom to top.</p><button onclick="throwCoins()">Throw 3 Coins</button><button onclick="hexLines=[];coinThrows=[];renderHex()">Reset</button><div id="hex"></div></div>`;renderHex()}
+function throwCoins(){if(hexLines.length>=6)return;let coins=[0,0,0].map(()=>Math.random()<.5?2:3);let sum=coins.reduce((a,b)=>a+b,0);hexLines.push(sum%2?1:0);coinThrows.push(coins.map(c=>c===3?"H":"T").join(" ")+` = ${sum}`);renderHex()}
+function renderHex(){let h=document.getElementById("hex");if(!h)return;let trig=["Earth","Mountain","Water","Wind","Thunder","Fire","Lake","Heaven"];let shown=[...hexLines].reverse().map(v=>`<div class="line">${v?"━━━━━━":"━━  ━━"}</div>`).join("");let bot=hexLines.slice(0,3).reduce((a,b)=>a*2+b,0),top=hexLines.slice(3,6).reduce((a,b)=>a*2+b,0);h.innerHTML=`<h3>Your Hexagram</h3>${shown}<p>${coinThrows.join("<br>")}</p><p class="small">${6-hexLines.length} lines remaining.</p>`+(hexLines.length===6?`<div class="card"><h3>${trig[bot]} below, ${trig[top]} above</h3><p><b>Traditional Meaning:</b> A hexagram combines inner condition and outer pressure.</p><p><b>Practical Interpretation:</b> Inner condition: ${trig[bot]}. Outer pressure: ${trig[top]}.</p><p><b>Reflection:</b> What is the most balanced, honest, patient next action?</p><p class="wisdom">Wisdom is not knowing the future. Wisdom is meeting the present well.</p></div>`:"")}
+function kabView(){app.innerHTML="<h2>Kabbalah Tree of Life</h2><p class='small'>A symbolic map used in Jewish mysticism and later Western esoteric systems. This is a reference, not a ritual guide.</p>"+kab.map(x=>`<div class='card'><div class='kicker'>${x[1]}</div><h3>${x[0]}</h3><p><b>Meaning:</b> ${x[2]}</p><p>${x[3]}</p></div>`).join("")}
+function calView(){app.innerHTML="<h2>Calendar, Myth & Seasonal Crossroads</h2><p class='small'>A reference for overlapping seasonal symbols across cultures and traditions.</p><table><tr><th>Season</th><th>Time</th><th>Shared Symbolism</th></tr>"+calendar.map(x=>`<tr><td><b>${x[0]}</b><br><span class='small'>${x[3]}</span></td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")+"</table>"}
+function astroView(){app.innerHTML="<h2>Astrology Reference</h2><p class='small'>Moved later in the app. Used as symbolic language for character lessons, not fate claims.</p>"+astro.map(x=>`<div class='card'><h3>${x[0]}</h3><p><b>Traditional Meaning:</b> ${x[1]}</p><p><b>Practical Lesson:</b> ${x[2]}</p></div>`).join("")}
+function library(){let all=[...tarot.map(x=>["Tarot",x[0],x[2]]),...palm.map(x=>["Palmistry",x[0],x[1]]),...kab.map(x=>["Kabbalah",x[0],x[2]]),...calendar.map(x=>["Calendar",x[0],x[2]]),...astro.map(x=>["Astrology",x[0],x[1]])];app.innerHTML=`<h2>Search Library</h2><input id="q" placeholder="Search tower, moon, justice, hand, solstice..." oninput="searchLib()"><div id="results"></div>`;window.lib=all;searchLib()}
+function searchLib(){let q=(document.getElementById("q")?.value||"").toLowerCase();let arr=window.lib.filter(x=>x.join(" ").toLowerCase().includes(q));document.getElementById("results").innerHTML=`<p class='small'>${arr.length} results</p>`+arr.map(x=>`<div class='card'><div class='kicker'>${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}
+navInit();show("Tarot");
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js")}
+</script>
+</body>
+</html>
